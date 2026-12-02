@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FEATURES, NAV_LINKS, TOAST } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
 import { ComingSoon } from '@/components/sections/ComingSoon';
+import { ChessClubBadge } from '@/components/sections/ChessClubBadge';
 import { MenuPumpkinFall } from '@/components/sections/PumpkinTouches';
 
 export function Navigation() {
@@ -110,6 +111,7 @@ export function Navigation() {
           */}
 
           <div className="flex items-center gap-2 sm:gap-4">
+          {FEATURES.chessClub && <ChessClubBadge />}
           <ComingSoon />
           <button
             className="lg:hidden flex items-center justify-center w-11 h-11 text-white touch-manipulation"

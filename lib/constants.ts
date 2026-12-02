@@ -8,6 +8,20 @@ export const BRAND = {
 export const FEATURES = {
   // Show ordering links to Manna's hosted Toast ordering page.
   onlineOrdering: true,
+  // Kings Gambit chess night badge in the navbar. Set to false to hide it everywhere.
+  chessClub: true,
+} as const;
+
+export const CHESS_CLUB = {
+  name: 'Kings Gambit Chess Club',
+  eyebrow: 'Chess Night at Manna',
+  tagline: 'All are welcome · Reservations recommended · Limited space.',
+  // Next chess night; update these two lines for future dates.
+  nextDate: 'Monday, 7 December',
+  nextTime: '6 to 8:30 PM',
+  // Same link the flyer QR code uses.
+  rsvpUrl: 'https://the.mov/e/AJowzFDbhbg56ziQC3np',
+  logo: '/images/kings-gambit-logo-160.webp',
 } as const;
 
 export const CONTACT = {

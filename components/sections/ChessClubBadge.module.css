@@ -1,0 +1,45 @@
+
+/* A soft gold breath around the badge, then a long, quiet pause. */
+.pulse {
+  animation: chess-badge-pulse 7s ease-out infinite;
+}
+
+@keyframes chess-badge-pulse {
+  0%, 70% { box-shadow: 0 0 0 0 rgb(201 168 76 / 0%); }
+  78% { box-shadow: 0 0 0 0 rgb(201 168 76 / 45%); }
+  100% { box-shadow: 0 0 0 9px rgb(201 168 76 / 0%); }
+}
+
+.badge:hover .pulse,
+.badge:focus-visible .pulse,
+.badge[aria-expanded='true'] .pulse {
+  animation-play-state: paused;
+}
+
+/* A slight tilt, like a king being picked up off the board. */
+.logo {
+  transition: transform 400ms cubic-bezier(.25, .4, .25, 1);
+}
+
+.badge:hover .logo,
+.badge:focus-visible .logo {
+  transform: rotate(-8deg);
+}
+
+.card {
+  transform-origin: top right;
+  animation: chess-card-in 220ms ease-out both;
+}
+
+@keyframes chess-card-in {
+  from { opacity: 0; transform: translateY(-6px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .card { animation: none; }
+  .logo { transition: none; }
+  .badge:hover .logo,
+  .badge:focus-visible .logo { transform: none; }
+}

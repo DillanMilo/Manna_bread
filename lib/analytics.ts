@@ -1,5 +1,7 @@
 export type AnalyticsEventName =
   | 'ai_referral_visit'
+  | 'chess_badge_open'
+  | 'chess_rsvp_click'
   | 'contact_click'
   | 'form_start'
   | 'generate_lead'
