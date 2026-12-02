@@ -251,7 +251,7 @@ function ChessClubPopover({ location }: { location: CardLocation }) {
           aria-haspopup="dialog"
           aria-expanded={open}
           aria-controls={cardId}
-          className="flex min-h-[56px] w-full items-center gap-3 py-2 text-left touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+          className="flex min-h-[56px] w-full items-center gap-3 py-2 pl-2 text-left touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
         >
           <span aria-hidden="true" className="block size-10 shrink-0 rounded-full ring-1 ring-brand-gold/70 shadow-[0_0_12px_rgba(201,168,76,0.25)]">
             <Image src={CHESS_CLUB.logo} alt="" width={80} height={80} className="size-full rounded-full object-cover" />
