@@ -37,6 +37,8 @@ type FieldConfig = {
   autoComplete?: string;
   required?: boolean;
   options?: Array<{ value: string; label: string }>;
+  /** Date fields: Manna is closed Sundays, so they can't be picked. */
+  closedSundays?: boolean;
 };
 
 type InquiryFormProps = {
@@ -134,6 +136,8 @@ const formContent: Record<
         label: 'Date',
         type: 'date',
         required: true,
+        // Manna is closed Sundays; the API route rejects them too.
+        closedSundays: true,
       },
       {
         name: 'guestCount',
@@ -680,17 +684,22 @@ function DateField({ field }: { field: FieldConfig }) {
                 const dateValue = formatDateValue(date);
                 const isSelected = selectedValue === dateValue;
                 const isCurrentMonth = date.getMonth() === viewDate.getMonth();
+                const isClosed = Boolean(field.closedSundays) && date.getDay() === 0;
 
                 return (
                   <button
                     key={dateValue}
                     type="button"
+                    disabled={isClosed}
+                    aria-label={isClosed ? `${formatDisplayDate(date)}, closed Sundays` : undefined}
                     onClick={() => handleSelectDate(date)}
                     className={[
                       'flex aspect-square items-center justify-center rounded-md font-body text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-brand-gold/60',
-                      isSelected
-                        ? 'bg-brand-gold text-brand-forest'
-                        : 'text-white hover:bg-white/8 hover:text-brand-gold',
+                      isClosed
+                        ? 'cursor-not-allowed text-white/25 line-through'
+                        : isSelected
+                          ? 'bg-brand-gold text-brand-forest'
+                          : 'text-white hover:bg-white/8 hover:text-brand-gold',
                       isCurrentMonth ? '' : 'opacity-35',
                     ].join(' ')}
                   >
@@ -699,6 +708,9 @@ function DateField({ field }: { field: FieldConfig }) {
                 );
               })}
             </div>
+            {field.closedSundays && (
+              <p className="mt-2 text-center font-body text-xs text-white/55">Closed Sundays</p>
+            )}
           </div>
         )}
       </div>

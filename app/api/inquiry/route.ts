@@ -202,6 +202,14 @@ export async function POST(request: Request) {
     );
   }
 
+  // Manna is closed Sundays, so catering can't be requested for one (the date picker blocks them too).
+  if (inquiryType === 'catering' && isSunday(payload.eventDate)) {
+    return NextResponse.json(
+      { error: 'Manna is closed on Sundays, so we can’t cater that day. Please choose another date.' },
+      { status: 400 },
+    );
+  }
+
   if (inquiryType === 'employment') {
     const missingApplicationField = employmentRequiredFields.find(
       (field) => !hasEmploymentValue(application[field.name]),
@@ -516,6 +524,25 @@ function getInquiryType(value: unknown): InquiryType {
   return type === 'catering' || type === 'rentals' || type === 'employment'
     ? type
     : 'general';
+}
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/**
+ * True when the date is a Sunday. Reads the picker's "Dec 6, 2026" and ISO "2026-12-06";
+ * anything else is left to the person who reads the inquiry.
+ */
+function isSunday(value: unknown) {
+  const text = clean(value);
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  const named = /^([A-Za-z]{3})[A-Za-z]*\.? (\d{1,2}), (\d{4})$/.exec(text);
+  const parts = iso
+    ? [Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])]
+    : named && MONTHS.includes(named[1].toLowerCase())
+      ? [Number(named[3]), MONTHS.indexOf(named[1].toLowerCase()), Number(named[2])]
+      : null;
+  if (!parts) return false;
+  return new Date(Date.UTC(parts[0], parts[1], parts[2])).getUTCDay() === 0;
 }
 
 function display(value: unknown, fallback = 'Not provided') {

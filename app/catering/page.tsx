@@ -63,7 +63,6 @@ const PASTRY_TRAYS: CateringCategory = {
     {
       label: 'Sweet Selections',
       items: [
-        { name: 'Almond Danish' },
         { name: 'Cinnamon Roll' },
         { name: 'Sticky Bun' },
         { name: 'Assorted Scone' },
