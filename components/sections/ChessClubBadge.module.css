@@ -36,9 +36,30 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+/* First-visit hint: drifts in under the badge, then fades away on its own. */
+.hint {
+  animation: chess-hint-in 400ms ease-out both;
+}
+
+.hintLeaving {
+  animation: chess-hint-out 600ms ease-in both;
+}
+
+@keyframes chess-hint-in {
+  /* Keeps the -50% centring from the bubble's translate-x utility. */
+  from { opacity: 0; translate: -50% -4px; }
+  to { opacity: 1; translate: -50% 0; }
+}
+
+@keyframes chess-hint-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pulse,
-  .card { animation: none; }
+  .card,
+  .hint { animation: none; }
   .logo { transition: none; }
   .badge:hover .logo,
   .badge:focus-visible .logo { transform: none; }

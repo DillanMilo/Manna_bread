@@ -12,15 +12,26 @@ export const FEATURES = {
   chessClub: true,
 } as const;
 
+export interface ChessNight {
+  /** Calendar date in Tomball (America/Chicago), as YYYY-MM-DD. */
+  date: string;
+  time: string;
+  /** RSVP page for this night, or null while the link isn't created yet. */
+  rsvpUrl: string | null;
+}
+
 export const CHESS_CLUB = {
   name: 'Kings Gambit Chess Club',
   eyebrow: 'Chess Night at Manna',
   tagline: 'All are welcome · Reservations recommended · Limited space.',
-  // Next chess night; update these two lines for future dates.
-  nextDate: 'Monday, 7 December',
-  nextTime: '6 to 8:30 PM',
-  // Same link the flyer QR code uses.
-  rsvpUrl: 'https://the.mov/e/AJowzFDbhbg56ziQC3np',
+  schedule: 'Chess nights at Manna · Twice a month',
+  // To add a chess night, add a line below: { date: 'YYYY-MM-DD', time: '6 to 8:30 PM', rsvpUrl: 'https://...' }.
+  // Use rsvpUrl: null until the RSVP link exists. The card shows the next night on or after
+  // today (Tomball time) by itself, so past nights can stay or be deleted; order doesn't matter.
+  events: [
+    { date: '2026-12-07', time: '6 to 8:30 PM', rsvpUrl: 'https://the.mov/e/AJowzFDbhbg56ziQC3np' },
+    { date: '2027-01-11', time: '6 to 8:30 PM', rsvpUrl: null },
+  ] satisfies readonly ChessNight[],
   logo: '/images/kings-gambit-logo-160.webp',
 } as const;
 

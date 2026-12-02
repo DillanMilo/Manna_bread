@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FEATURES, NAV_LINKS, TOAST } from '@/lib/constants';
 import { Button } from '@/components/ui/Button';
 import { ComingSoon } from '@/components/sections/ComingSoon';
-import { ChessClubBadge } from '@/components/sections/ChessClubBadge';
+import { ChessClubBadge, ChessClubMenuRow } from '@/components/sections/ChessClubBadge';
 import { MenuPumpkinFall } from '@/components/sections/PumpkinTouches';
 
 export function Navigation() {
@@ -161,6 +161,16 @@ export function Navigation() {
                       </Link>
                     </motion.div>
                   ))}
+                  {FEATURES.chessClub && (
+                    <motion.div
+                      className="mt-3 border-t border-white/10 pt-3"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: NAV_LINKS.length * 0.05, duration: 0.3 }}
+                    >
+                      <ChessClubMenuRow />
+                    </motion.div>
+                  )}
                   {/* Sign In / Cart hidden until Manna is ready; uncomment to restore
                   {FEATURES.onlineOrdering && (
                     <motion.div
