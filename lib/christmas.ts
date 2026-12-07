@@ -1,4 +1,4 @@
-// Christmas design exploration (MANNA-CHRISTMAS). Three concepts are built; none is live yet.
+// Christmas (MANNA-CHRISTMAS). Three concepts were built; Christin chose Golden Snowfall and it is live.
 // See docs/christmas-design-handoff.md for how to preview each one and how to switch one on.
 
 export const CHRISTMAS_CONCEPTS = ['snowfall', 'lamplight', 'wreath'] as const;
@@ -10,12 +10,12 @@ export const CHRISTMAS_CONCEPT_NAMES: Record<ChristmasConcept, string> = {
   wreath: 'The Braided Wreath',
 };
 
-// 11:59 PM Central (CST, UTC-6) on Saturday 26 Dec 2026. Christmas switches off here once live.
-export const CHRISTMAS_ENDS_AT_CENTRAL = '2026-12-26T23:59:00-06:00';
+// 11:59 PM Central (CST, UTC-6) on Friday 1 Jan 2027. Christmas switches itself off here.
+export const CHRISTMAS_ENDS_AT_CENTRAL = '2027-01-01T23:59:00-06:00';
 
 // Going live is a one-line decision: set CHRISTMAS_LIVE to true and pick the concept below.
 // While this is false, production renders exactly what it did before the exploration.
-export const CHRISTMAS_LIVE = false;
+export const CHRISTMAS_LIVE = true;
 export const CHRISTMAS_LIVE_CONCEPT: ChristmasConcept = 'snowfall';
 
 function isChristmasConcept(value: string | undefined): value is ChristmasConcept {

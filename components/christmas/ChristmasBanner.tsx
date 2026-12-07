@@ -13,7 +13,7 @@ interface ConceptParts {
   className: string;
 }
 
-// SAMPLE COPY FOR REVIEW: not approved by Christin or Quill yet. No offers, prices, hours or dates on purpose.
+// Copy approved by Christin (Dec 2026) with the Golden Snowfall concept. No offers, prices, hours or dates on purpose.
 const CONCEPTS: Record<ChristmasConcept, ConceptParts> = {
   snowfall: {
     heading: 'Merry Christmas',

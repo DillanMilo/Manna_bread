@@ -1,5 +1,7 @@
 # Christmas design exploration (MANNA-CHRISTMAS)
 
+**Status (Dec 2026):** Christin chose **Golden Snowfall**. It is live with `CHRISTMAS_LIVE = true` and switches itself off at 11:59 PM Central on 1 Jan 2027 (`CHRISTMAS_ENDS_AT_CENTRAL`). The Snowfall concept also adds gold snow inside the open mobile menu.
+
 Three Christmas directions for mannabread.com, built side by side so you can pick one. Nothing is live: with the flag off, the production site renders exactly as before.
 
 Branch: `ops/manna-christmas-design` (local only, not pushed).
