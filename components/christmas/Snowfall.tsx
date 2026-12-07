@@ -38,6 +38,7 @@ function makeFlecks(count: number, band?: 'edges'): Particle[] {
 
 const BANNER_FLECKS = makeFlecks(30);
 const TOUCH_FLECKS = makeFlecks(16, 'edges');
+const MENU_FLECKS = makeFlecks(14);
 
 // [left %, size px, delay s, duration s, sway px, rest px, show on mobile]
 const BANNER_FLAKES = [
@@ -101,6 +102,30 @@ export function SnowfallTouches({ contained = false }: { contained?: boolean }) 
         <span key={left} className={`${styles.fall} ${styles.slow}`} style={{
           left: `${left}%`, width: size, height: size, '--delay': `${delay}s`, '--duration': `${duration}s`,
           '--sway': `${sway}px`, '--o': 0.6, '--rest': `${(left * 7) % 80}vh`,
+        } as CSSProperties}>
+          <span className={styles.sway}><span className={styles.flake}><LineSnowflake strokeWidth={3.2} /></span></span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// [left %, size px, delay s, duration s, sway px]
+const MENU_FLAKES = [[8, 18, -4, 15, 14], [52, 14, -10, 18, -12], [88, 20, -1, 16, 16]];
+
+// Mobile menu: gold snow falling behind the links while the menu is open. Never takes taps.
+export function SnowfallMenu() {
+  return (
+    <div className={styles.menuScene} aria-hidden="true">
+      {MENU_FLECKS.map((p, i) => (
+        <span key={i} className={styles.fall} style={{ ...fleckStyle(p), '--o': p.opacity * 0.75 } as CSSProperties}>
+          <span className={styles.sway}><span className={styles.fleck} /></span>
+        </span>
+      ))}
+      {MENU_FLAKES.map(([left, size, delay, duration, sway]) => (
+        <span key={left} className={styles.fall} style={{
+          left: `${left}%`, width: size, height: size, '--delay': `${delay}s`, '--duration': `${duration}s`,
+          '--sway': `${sway}px`, '--o': 0.55, '--rest': `${(left * 5) % 300}px`,
         } as CSSProperties}>
           <span className={styles.sway}><span className={styles.flake}><LineSnowflake strokeWidth={3.2} /></span></span>
         </span>

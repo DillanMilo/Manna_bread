@@ -23,8 +23,19 @@ function isChristmasConcept(value: string | undefined): value is ChristmasConcep
 }
 
 // Local review only: `NEXT_PUBLIC_PREVIEW_CHRISTMAS=snowfall|lamplight|wreath npm run dev` shows that
-// concept on the homepage (banner) and site-wide (touches). Ignored outside `next dev`.
+// concept on the homepage (banner) and site-wide (touches).
+// Client review: a Vercel preview built from CHRISTMAS_REVIEW_BRANCH shows CHRISTMAS_REVIEW_CONCEPT.
+// Production ignores both, so with CHRISTMAS_LIVE false the live site is unchanged.
+export const CHRISTMAS_REVIEW_BRANCH = 'ops/manna-christmas-design';
+export const CHRISTMAS_REVIEW_CONCEPT: ChristmasConcept = 'snowfall';
+
 export function getChristmasPreview(): ChristmasConcept | null {
+  if (
+    process.env.NEXT_PUBLIC_VERCEL_ENV === 'preview' &&
+    process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF === CHRISTMAS_REVIEW_BRANCH
+  ) {
+    return CHRISTMAS_REVIEW_CONCEPT;
+  }
   if (process.env.NODE_ENV !== 'development') {
     return null;
   }

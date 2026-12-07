@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { BraidFlourish } from './ChristmasArt';
 import { CHRISTMAS_ENDS_AT_CENTRAL, getActiveChristmasConcept, type ChristmasConcept } from '@/lib/christmas';
 import { LamplightTouches } from './Lamplight';
-import { SnowfallTouches } from './Snowfall';
+import { SnowfallMenu, SnowfallTouches } from './Snowfall';
 import styles from './Wreath.module.css';
 
 // Client-only, like PumpkinTouches, so the decorations never end up in cached server HTML.
@@ -76,4 +76,10 @@ export function ChristmasTouches() {
     return <WreathDividers />;
   }
   return null;
+}
+
+// Snow inside the open mobile menu. Only the Snowfall concept has one.
+export function ChristmasMenuSnow() {
+  const concept = useChristmasConcept();
+  return concept === 'snowfall' ? <SnowfallMenu /> : null;
 }

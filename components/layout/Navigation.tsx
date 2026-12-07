@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { ComingSoon } from '@/components/sections/ComingSoon';
 import { ChessClubBadge, ChessClubMenuRow } from '@/components/sections/ChessClubBadge';
 import { MenuPumpkinFall } from '@/components/sections/PumpkinTouches';
+import { ChristmasMenuSnow } from '@/components/christmas/ChristmasTouches';
 
 export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -143,6 +144,7 @@ export function Navigation() {
               transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
             >
               <MenuPumpkinFall />
+              <ChristmasMenuSnow />
               <div className="relative z-10 py-6">
                 <div className="flex flex-col gap-1">
                   {NAV_LINKS.map((link, i) => (

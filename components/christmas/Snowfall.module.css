@@ -43,6 +43,8 @@
 .touches .fall { --fall: 112vh; }
 .contained { position: absolute; z-index: 5; }
 .contained .fall { --fall: 760px; }
+/* Mobile menu: fills the open menu panel, behind the links. */
+.menuScene { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .slow .fleck { background: radial-gradient(circle, #f1d48c 0, #c9a84c66 45%, transparent 72%); }
 
 @keyframes fall {
@@ -61,6 +63,8 @@
   .emblem { width: 76px; height: 84px; padding: 12px 10px 6px; }
   .glow { width: 340px; height: 260px; }
 }
+.menuScene .fall { --fall: 520px; }
+
 @media (prefers-reduced-motion: reduce) {
   .glow, .sway, .flake, .emblemFlake { animation: none; }
   .fall { animation: none; opacity: var(--o); transform: translateY(var(--rest)); }
