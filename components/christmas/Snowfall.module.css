@@ -1,0 +1,67 @@
+.glow {
+  position: absolute; left: 50%; top: 50%; width: 640px; height: 260px;
+  translate: -50% -50%;
+  background: radial-gradient(ellipse, #f1d48c24, #c9a84c0f 45%, transparent 70%);
+  animation: breathe 7s ease-in-out infinite;
+}
+
+/* Each particle: an outer span falls, an inner span sways, so both loops stay seamless. */
+.fall {
+  --fall: 300px;
+  position: absolute; top: -34px; opacity: 0;
+  animation: fall var(--duration) linear var(--delay) infinite;
+}
+.sway {
+  display: block; width: 100%; height: 100%;
+  animation: sway calc(var(--duration) / 3) ease-in-out var(--delay) infinite alternate;
+}
+.fleck {
+  display: block; width: 100%; height: 100%; border-radius: 50%;
+  background: radial-gradient(circle, #fff1c9 0, #f1d48ccc 28%, #c9a84c44 55%, transparent 72%);
+}
+.flake { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 4px #f1d48c66); animation: spin calc(var(--duration) * 1.6) linear infinite; }
+.flake svg { display: block; width: 100%; height: 100%; }
+
+.emblem {
+  position: relative; width: 112px; height: 124px; padding: 18px 14px 10px;
+  border: 1px solid #c9a84c66; border-radius: 70px 70px 8px 8px;
+  background: radial-gradient(ellipse at 50% 55%, #f1d48c30, #c9a84c10 55%, transparent 80%);
+  box-shadow: 0 0 40px #f1d48c20, inset 0 0 20px #c9a84c18;
+}
+.emblem::before {
+  content: ''; position: absolute; inset: 5px; border-radius: inherit; border: 1px solid #c9a84c2e;
+}
+.emblemFlake {
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 0 8px #f1d48c80);
+  animation: spin 90s linear infinite, breathe 6s ease-in-out infinite;
+}
+.emblemFlake svg { display: block; width: 100%; height: 100%; }
+
+/* Site-wide layer: fixed over the page, below the navbar, never clickable. */
+.touches { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.touches .fall { --fall: 112vh; }
+.contained { position: absolute; z-index: 5; }
+.contained .fall { --fall: 760px; }
+.slow .fleck { background: radial-gradient(circle, #f1d48c 0, #c9a84c66 45%, transparent 72%); }
+
+@keyframes fall {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: var(--o); }
+  85% { opacity: var(--o); }
+  100% { transform: translateY(var(--fall)); opacity: 0; }
+}
+@keyframes sway { from { transform: translateX(calc(var(--sway) * -1)); } to { transform: translateX(var(--sway)); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
+
+@media (max-width: 639px) {
+  .desktopOnly { display: none; }
+  .fall { --fall: 380px; }
+  .emblem { width: 76px; height: 84px; padding: 12px 10px 6px; }
+  .glow { width: 340px; height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow, .sway, .flake, .emblemFlake { animation: none; }
+  .fall { animation: none; opacity: var(--o); transform: translateY(var(--rest)); }
+}

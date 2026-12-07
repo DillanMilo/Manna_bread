@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Playfair_Display, Lora, Libre_Franklin } from 'next/font/google';
 import { Navigation } from '@/components/layout/Navigation';
 import { Footer } from '@/components/layout/Footer';
+import { ChristmasTouches } from '@/components/christmas/ChristmasTouches';
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import { BRAND } from '@/lib/constants';
 import { SOCIAL_SHARE_IMAGE, SOCIAL_SHARE_IMAGE_URL } from '@/lib/seo';
@@ -81,6 +82,7 @@ export default function RootLayout({
         <Navigation />
         {children}
         <Footer />
+        <ChristmasTouches />
         <GoogleAnalytics />
       </body>
     </html>

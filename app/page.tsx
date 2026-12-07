@@ -4,6 +4,7 @@ import { TimedVisibility } from '@/components/ui/TimedVisibility';
 import { CoffeeDayBanner } from '@/components/sections/CoffeeDayBanner';
 import { PumpkinDayBanner } from '@/components/sections/PumpkinDayBanner';
 import { ThanksgivingBanner } from '@/components/sections/ThanksgivingBanner';
+import { ChristmasBanner } from '@/components/christmas/ChristmasBanner';
 import { Story } from '@/components/sections/Story';
 import { WelcomeInterlude } from '@/components/sections/WelcomeInterlude';
 import { FeaturedMenu } from '@/components/sections/FeaturedMenu';
@@ -16,6 +17,7 @@ import { Services } from '@/components/sections/Services';
 import { Contact } from '@/components/sections/Contact';
 import { isPumpkinDayPreview, PUMPKIN_DAY_ENDS_AT_CENTRAL } from '@/lib/pumpkinDay';
 import { isThanksgivingPreview, THANKSGIVING_ENDS_AT_CENTRAL } from '@/lib/thanksgiving';
+import { CHRISTMAS_ENDS_AT_CENTRAL, getActiveChristmasConcept, getChristmasPreview } from '@/lib/christmas';
 
 const COFFEE_DAY_BANNER_ENDS_AT_CENTRAL = '2026-09-29T20:00:00-05:00';
 
@@ -40,6 +42,8 @@ export default function HomePage() {
   const showPumpkinDayBanner = previewPumpkinDayBanner || hasNotEnded(PUMPKIN_DAY_ENDS_AT_CENTRAL);
   const previewThanksgivingBanner = isThanksgivingPreview();
   const showThanksgivingBanner = previewThanksgivingBanner || hasNotEnded(THANKSGIVING_ENDS_AT_CENTRAL);
+  // Null unless CHRISTMAS_LIVE is on or a dev preview is set, so production output is unchanged for now.
+  const christmasConcept = getActiveChristmasConcept();
 
   return (
     <main>
@@ -59,6 +63,13 @@ export default function HomePage() {
         previewThanksgivingBanner ? <ThanksgivingBanner /> : (
           <TimedVisibility endsAt={THANKSGIVING_ENDS_AT_CENTRAL}>
             <ThanksgivingBanner />
+          </TimedVisibility>
+        )
+      )}
+      {christmasConcept && (
+        getChristmasPreview() ? <ChristmasBanner concept={christmasConcept} /> : (
+          <TimedVisibility endsAt={CHRISTMAS_ENDS_AT_CENTRAL}>
+            <ChristmasBanner concept={christmasConcept} />
           </TimedVisibility>
         )
       )}

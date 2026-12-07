@@ -1,0 +1,74 @@
+/* Faint arched alcoves behind the banner, echoing the arches inside the bakery. */
+.alcove {
+  position: absolute; bottom: -10px; height: 190px;
+  border: 1px solid #c9a84c2b; border-bottom: 0; border-radius: 999px 999px 0 0;
+}
+.fleck {
+  position: absolute; border-radius: 50%; opacity: 0;
+  background: #f1d48c; box-shadow: 0 0 8px 2px #e2c27a55;
+  animation: float var(--duration) ease-in-out var(--delay) infinite;
+}
+
+/* The emblem: Manna's arch with the braided wreath inside. */
+.arch {
+  position: relative; width: 150px; height: 168px; padding: 26px 15px 12px;
+  border: 1px solid #c9a84c73; border-radius: 999px 999px 10px 10px;
+  background: radial-gradient(ellipse at 50% 50%, #f1d48c26, #c9a84c0d 55%, transparent 80%);
+  box-shadow: 0 0 44px #f1d48c1f, inset 0 0 24px #c9a84c18;
+}
+.arch::before {
+  content: ''; position: absolute; inset: 6px; border-radius: inherit; border: 1px solid #c9a84c2e;
+}
+.wreathGlow {
+  position: absolute; left: 50%; top: 54%; width: 200px; height: 200px; margin: -100px 0 0 -100px;
+  border-radius: 50%; background: radial-gradient(circle, #f1d48c2e, transparent 65%);
+  animation: breathe 6s ease-in-out infinite;
+}
+.wreath { --r: 43px; position: relative; width: 120px; height: 120px; filter: drop-shadow(0 2px 3px #0006); }
+.wreath > svg { display: block; width: 100%; height: 100%; }
+.glintSpot {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0;
+  transform: rotate(var(--angle)) translateX(var(--r));
+}
+.glint {
+  position: absolute; display: block; translate: -50% -50%; opacity: 0;
+  filter: drop-shadow(0 0 4px #f1d48c);
+  animation: glint 6s ease-in-out var(--delay) infinite;
+}
+.glint svg { display: block; width: 100%; height: 100%; }
+
+/* Divider flourish, used on section boundaries site-wide and in the comparison page. */
+.divider { width: 220px; max-width: 70vw; margin: 0 auto; }
+.divider svg, .dividerSpot svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 1px 2px #0005); }
+.dividerLayer { position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 30; pointer-events: none; }
+.dividerSpot {
+  position: absolute; left: 50%; width: 200px; max-width: 60vw;
+  transform: translate(-50%, -50%);
+  animation: shimmer 7s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translate(0, 12px); opacity: 0; }
+  30% { opacity: .8; }
+  100% { transform: translate(8px, -40px); opacity: 0; }
+}
+@keyframes glint {
+  0%, 30%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+  12% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+@keyframes breathe { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+@keyframes shimmer { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+
+@media (max-width: 639px) {
+  .desktopOnly { display: none; }
+  .arch { width: 104px; height: 118px; padding: 18px 10px 8px; }
+  .wreath { --r: 30px; width: 84px; height: 84px; }
+  .wreathGlow { width: 150px; height: 150px; margin: -75px 0 0 -75px; }
+  .dividerSpot { width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wreathGlow, .dividerSpot { animation: none; }
+  .fleck { animation: none; opacity: .5; }
+  .glint { animation: none; opacity: 0; }
+  .glintSpot:nth-child(3n + 2) .glint { opacity: .85; transform: none; }
+}

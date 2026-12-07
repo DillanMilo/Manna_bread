@@ -1,0 +1,42 @@
+// Christmas design exploration (MANNA-CHRISTMAS). Three concepts are built; none is live yet.
+// See docs/christmas-design-handoff.md for how to preview each one and how to switch one on.
+
+export const CHRISTMAS_CONCEPTS = ['snowfall', 'lamplight', 'wreath'] as const;
+export type ChristmasConcept = (typeof CHRISTMAS_CONCEPTS)[number];
+
+export const CHRISTMAS_CONCEPT_NAMES: Record<ChristmasConcept, string> = {
+  snowfall: 'Golden Snowfall',
+  lamplight: 'Lamplight in the Snow',
+  wreath: 'The Braided Wreath',
+};
+
+// 11:59 PM Central (CST, UTC-6) on Saturday 26 Dec 2026. Christmas switches off here once live.
+export const CHRISTMAS_ENDS_AT_CENTRAL = '2026-12-26T23:59:00-06:00';
+
+// Going live is a one-line decision: set CHRISTMAS_LIVE to true and pick the concept below.
+// While this is false, production renders exactly what it did before the exploration.
+export const CHRISTMAS_LIVE = false;
+export const CHRISTMAS_LIVE_CONCEPT: ChristmasConcept = 'snowfall';
+
+function isChristmasConcept(value: string | undefined): value is ChristmasConcept {
+  return CHRISTMAS_CONCEPTS.includes(value as ChristmasConcept);
+}
+
+// Local review only: `NEXT_PUBLIC_PREVIEW_CHRISTMAS=snowfall|lamplight|wreath npm run dev` shows that
+// concept on the homepage (banner) and site-wide (touches). Ignored outside `next dev`.
+export function getChristmasPreview(): ChristmasConcept | null {
+  if (process.env.NODE_ENV !== 'development') {
+    return null;
+  }
+  const value = process.env.NEXT_PUBLIC_PREVIEW_CHRISTMAS;
+  return isChristmasConcept(value) ? value : null;
+}
+
+// The concept to show right now, or null for none.
+export function getActiveChristmasConcept(now = Date.now()): ChristmasConcept | null {
+  const preview = getChristmasPreview();
+  if (preview) {
+    return preview;
+  }
+  return CHRISTMAS_LIVE && now < Date.parse(CHRISTMAS_ENDS_AT_CENTRAL) ? CHRISTMAS_LIVE_CONCEPT : null;
+}
