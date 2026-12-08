@@ -30,7 +30,7 @@ export const CHESS_CLUB = {
   // today (Tomball time) by itself, so past nights can stay or be deleted; order doesn't matter.
   events: [
     { date: '2026-12-07', time: '6 to 8:30 PM', rsvpUrl: 'https://the.mov/e/AJowzFDbhbg56ziQC3np' },
-    { date: '2027-01-11', time: '6 to 8:30 PM', rsvpUrl: null },
+    { date: '2027-01-11', time: '6 to 8:30 PM', rsvpUrl: 'https://the.mov/e/Vbn0PEmovQJCWdcPpTPq' },
   ] satisfies readonly ChessNight[],
   logo: '/images/kings-gambit-logo-160.webp',
 } as const;
