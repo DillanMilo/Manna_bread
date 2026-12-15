@@ -96,6 +96,7 @@ export default function GiftCardsPage() {
               Choose an amount and write a little note. Send it by email or text today, or pick a date for it to arrive.
             </p>
             <a
+              data-gift-card-purchase
               href={TOAST.giftCards}
               target="_blank"
               rel="noopener noreferrer"

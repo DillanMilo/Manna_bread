@@ -4,6 +4,7 @@ import { ArrowRight, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
+import { trackEvent } from '@/lib/analytics';
 import { SnowGlobe } from './SnowGlobe';
 import styles from './ChristmasGift.module.css';
 
@@ -35,7 +36,11 @@ export function ChristmasGift() {
         type="button"
         aria-label="Christmas gift cards"
         aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}
+        onClick={() => {
+          if (!dialog.current || dialog.current.open) return;
+          dialog.current.showModal();
+          trackEvent('snowflake_open', { page_path: window.location.pathname });
+        }}
       >
         <span className="absolute right-full mr-3 hidden whitespace-nowrap rounded-lg border border-brand-gold/40 bg-brand-forest px-3 py-2 font-accent text-sm italic text-brand-soft-cream shadow-lg group-hover:block group-focus-visible:block pointer-coarse:group-hover:hidden">
           Gift cards
@@ -76,7 +81,8 @@ export function ChristmasGift() {
             For the friend you’ve been meaning to meet for coffee.
           </p>
           <Link
-            href="/gift-cards"
+            href="/gift-cards?from=snowflake"
+            onClick={() => trackEvent('snowflake_gift_cards_click', { page_path: window.location.pathname })}
             onNavigate={() => dialog.current?.close()}
             className="group mt-6 inline-flex min-h-12 items-center justify-center gap-4 rounded-lg bg-[#ebcf90] px-7 py-3 text-sm font-semibold text-brand-forest transition-colors hover:bg-[#f6dfad] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-warm-white"
           >

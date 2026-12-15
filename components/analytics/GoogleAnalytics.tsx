@@ -69,7 +69,18 @@ export function GoogleAnalytics() {
       if (!anchor) return;
 
       const trackedLink = classifyTrackedLink(anchor);
-      if (trackedLink) trackEvent(trackedLink.eventName, trackedLink.parameters);
+      if (!trackedLink) return;
+      trackEvent(trackedLink.eventName, trackedLink.parameters);
+
+      // Keep the existing key event once per Toast click. Only the purchase
+      // button on the snowflake path counts as the final promotional step.
+      if (
+        trackedLink.eventName === 'gift_card_click' &&
+        anchor.hasAttribute('data-gift-card-purchase') &&
+        new URLSearchParams(window.location.search).get('from') === 'snowflake'
+      ) {
+        trackEvent('snowflake_purchase_click', trackedLink.parameters);
+      }
     }
 
     function handleVideoPlay(event: Event) {

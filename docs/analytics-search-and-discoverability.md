@@ -33,6 +33,9 @@ in the same property. Redeploy after adding the value.
 | `inquiry_error` | An inquiry attempt returns an error | `lead_type`, `form_source` |
 | `order_online_click` | A visitor follows an official Toast ordering link | `link_text`, `page_path` |
 | `gift_card_click` | A visitor follows the Toast gift-card link | `link_text`, `page_path` |
+| `snowflake_open` | The homepage snowflake opens the Christmas dialog | `page_path` |
+| `snowflake_gift_cards_click` | A visitor clicks “View gift cards” in the dialog | `page_path` |
+| `snowflake_purchase_click` | A visitor clicks “Purchase Gift Card” on the page tagged `?from=snowflake` | `link_text`, `page_path` |
 | `rewards_click` | A visitor follows the Toast rewards link | `link_text`, `page_path` |
 | `toast_sign_in_click` | A visitor follows the header sign-in action | `link_text`, `page_path` |
 | `toast_cart_click` | A visitor follows the header cart action | `link_text`, `page_path` |
@@ -45,7 +48,20 @@ in the same property. Redeploy after adding the value.
 No names, email addresses, phone numbers, message text, or other form contents
 are sent to Analytics.
 
-After live verification:
+### Christmas gift cards
+
+In Manna Bread’s GA4 Events report, filter event names by `snowflake_`. Use
+**Total users** for distinct visitors per step and **Event count** for taps,
+including repeats. For a strict sequence, use a closed funnel exploration
+with the three events above in order, allowing intervening page views.
+A shared or reopened tagged link can produce a final click without an open.
+
+The final step measures a click to Toast. Only Toast can confirm a sale.
+It excludes the balance and footer links. The same purchase click still
+contributes once to the existing `gift_card_click` key event. Keep these
+counts separate when reporting conversions.
+
+### After live verification
 
 1. Mark `generate_lead` as a key event.
 2. Create event-scoped custom dimensions for `lead_type`, `form_source`,
