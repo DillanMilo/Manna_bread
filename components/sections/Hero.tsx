@@ -131,6 +131,7 @@ export function Hero() {
 
         {/* Buttons */}
         <motion.div
+          data-hero-actions
           className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

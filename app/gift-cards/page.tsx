@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Button } from '@/components/ui/Button';
+import { ArrowUpRight } from 'lucide-react';
+import Image from 'next/image';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { GiftCardVine } from '@/components/ui/ScrollVine';
 import { HeadingPumpkin } from '@/components/sections/PumpkinTouches';
@@ -67,29 +68,46 @@ const QUESTIONS: GiftCardQuestion[] = [
 
 export default function GiftCardsPage() {
   return (
-    <main className="relative isolate overflow-hidden pt-24 sm:pt-32 md:pt-40 pb-14 sm:pb-20 md:pb-28 bg-brand-forest min-h-screen">
-      <GiftCardVine className="z-0 opacity-90" />
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 md:px-8 text-center">
-        <HeadingPumpkin />
-        <p className="font-body text-[11px] font-semibold tracking-[2px] uppercase text-brand-gold mb-4">
-          Gift Cards
-        </p>
-        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium text-white leading-tight mb-6 sm:mb-8">
-          Give the gift of Manna
-        </h1>
-        <p className="font-body text-lg md:text-xl text-white/70 leading-relaxed max-w-2xl mx-auto mb-8 sm:mb-10">
-          A Manna gift card is a digital gift card for handcrafted food, warm hospitality, and time together. It can be used at Manna at {CONTACT.address.street} in Old Town Tomball, for scratch-made breads and pastries, breakfast, lunch, or a coffee shared with someone you love. It makes an easy gift for anyone who could use an unhurried morning.
-        </p>
-
-        <div className="bg-brand-forest-mid/50 border border-white/10 rounded-2xl p-6 sm:p-8 md:p-12 mb-6 sm:mb-8">
-          <Button href={TOAST.giftCards} external variant="accent" className="w-full sm:w-auto">
-            Purchase Gift Card
-          </Button>
-          <p className="font-accent italic text-base sm:text-lg text-brand-gold/90 mt-5">
-            Easy to send, and they get to pick their own treat.
-          </p>
+    <main className="bg-brand-forest pb-14 sm:pb-20 md:pb-28">
+      <div className="relative isolate grid min-h-[85svh] place-items-center overflow-hidden px-6 pt-24 pb-10 lg:pt-32 lg:pb-16">
+        <GiftCardVine className="-z-10 opacity-45" />
+        <div className="grid w-full max-w-5xl items-center justify-items-center gap-10 lg:grid-cols-2 lg:gap-20">
+          <div aria-hidden="true" className="relative w-[min(75vw,35svh,22rem)] -rotate-5 lg:w-full">
+            <div className="absolute -inset-10 -z-10 rounded-full bg-brand-gold/15 blur-3xl" />
+            <Image
+              src="/images/Bread from Heaven.PNG"
+              alt=""
+              width={1050}
+              height={600}
+              sizes="(min-width: 1024px) 472px, (min-width: 480px) 352px, 75vw"
+              className="w-full rounded-2xl border border-brand-gold/75 shadow-2xl shadow-black/50"
+            />
+            <div className="absolute inset-2 rounded-[10px] border border-brand-gold/35" />
+          </div>
+          <div className="max-w-md text-center lg:text-left">
+            <HeadingPumpkin />
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-gold">
+              Digital gift cards
+            </p>
+            <h1 className="font-display text-4xl leading-[1.14] text-balance sm:text-5xl lg:text-6xl">
+              Give the gift of Manna
+            </h1>
+            <p className="mt-5 text-[15px] leading-[1.75] text-pretty text-brand-soft-cream/90 sm:text-base">
+              Choose an amount and write a little note. Send it by email or text today, or pick a date for it to arrive.
+            </p>
+            <a
+              href={TOAST.giftCards}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#ebcf90] px-7 py-3.5 text-sm font-semibold text-brand-forest transition-colors hover:bg-[#f6dfad] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-warm-white"
+            >
+              Purchase Gift Card <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            <p className="mt-3 text-xs text-brand-sage-light">Opens Toast in a new tab</p>
+          </div>
         </div>
-
+      </div>
+      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 md:px-8">
         <section className="mt-16 sm:mt-20 md:mt-24" aria-labelledby="gift-card-steps">
           <SectionHeader label="Gift Cards" title="How it works" light />
           <ol id="gift-card-steps" className="grid gap-4 sm:gap-6 md:grid-cols-3 text-left">

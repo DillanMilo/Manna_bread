@@ -1,0 +1,156 @@
+.invitation {
+  bottom: calc(env(safe-area-inset-bottom) + clamp(1rem, 3vw, 2rem));
+  right: calc(env(safe-area-inset-right) + clamp(1rem, 3vw, 2rem));
+  color: #ffe6a9;
+  border: 1px solid #d5b569;
+  background: radial-gradient(circle at 40% 25%, #486354, #263c32 63%, #192e24);
+  box-shadow: inset 0 0 0 4px #23362e, inset 0 0 0 5px #e7c17466,
+    0 5px 18px #10150f55, 0 0 22px #e3be6230;
+}
+
+.invitation:focus-visible {
+  outline: 3px solid #ffe6a9;
+  outline-offset: 4px;
+}
+
+.flake {
+  width: 74%;
+  filter: drop-shadow(0 0 4px #fcd38066);
+}
+
+.glint {
+  position: absolute;
+  background: #fff3cc;
+  clip-path: polygon(50% 0, 61% 37%, 100% 50%, 61% 63%, 50% 100%, 39% 63%, 0 50%, 39% 37%);
+  width: 17px;
+  height: 20px;
+  top: -4px;
+  right: 2px;
+}
+
+/* Keep the mobile menu link clear of the fixed snowflake while it is present. */
+@media (max-width: 639px) {
+  main:has(.invitation) [data-hero-actions] a {
+    width: auto;
+  }
+}
+
+@media (max-width: 639px) and (max-height: 610px) {
+  .invitation {
+    width: 46px;
+    height: 46px;
+    bottom: calc(env(safe-area-inset-bottom) + 8px);
+  }
+}
+
+@media (max-width: 639px) and (max-height: 565px) {
+  .invitation {
+    position: relative;
+    inset: auto;
+    margin: 1rem 1rem 0 auto;
+  }
+}
+
+html:has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.dialog {
+  background: var(--color-brand-forest);
+  border: 1px solid #dab6679c;
+}
+
+.card {
+  padding-block: clamp(1.5rem, 4dvh, 2.25rem) clamp(2rem, 5.5dvh, 3rem);
+  background:
+    radial-gradient(ellipse at 50% 24%, #d6b76426, transparent 42%),
+    radial-gradient(ellipse at 50% 15%, #3d5247, #243d32 58%, #172b22);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 16px;
+  border: 1px solid #d7b56d5c;
+  pointer-events: none;
+}
+
+.globe {
+  height: clamp(9rem, 30dvh, 16rem);
+  width: 100%;
+  margin: 0 auto 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation {
+    animation: arrive 0.8s 1.2s backwards;
+    transition: transform 0.4s ease;
+  }
+
+  .invitation:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+  }
+
+  .flake { animation: turn 10s ease-in-out infinite alternate; }
+  .glint { animation: glimmer 6s ease-in-out infinite; }
+  .dialog[open] { animation: arrive 0.5s cubic-bezier(.22,.75,.3,1); }
+  .dialog[open]::backdrop { animation: fade 0.35s ease-out; }
+  .dialog[open] .snow { animation: drift 9s linear infinite; }
+  .dialog[open] .stars { animation: glimmer 4.5s ease-in-out infinite; }
+}
+
+@keyframes turn {
+  from { transform: rotate(-15deg); }
+  to { transform: rotate(45deg); }
+}
+
+@keyframes glimmer {
+  0%, 100% { opacity: 0.35; }
+  45% { opacity: 1; }
+}
+
+@keyframes drift {
+  to { transform: translate(8px, 72px); }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@media (max-height: 580px) {
+  .globe { height: 21dvh; margin-bottom: 0.5rem; }
+  .card { padding-block: 1.5rem; }
+  .card h2 img { width: 8rem; }
+  .card p, .card a { margin-top: 0.5rem; }
+}
+
+@media (min-width: 600px) and (max-height: 460px) {
+  .dialog {
+    max-width: 42rem;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 45% 1fr;
+    align-items: center;
+    justify-items: center;
+    column-gap: 1rem;
+    padding-inline: 1.25rem 3rem;
+  }
+
+  .globe {
+    grid-row: 1 / 5;
+    height: 100%;
+    margin: 0;
+  }
+
+  .card h2 {
+    font-size: 2rem;
+    margin-top: 0.5rem;
+  }
+}

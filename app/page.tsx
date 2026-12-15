@@ -4,6 +4,7 @@ import { TimedVisibility } from '@/components/ui/TimedVisibility';
 import { CoffeeDayBanner } from '@/components/sections/CoffeeDayBanner';
 import { PumpkinDayBanner } from '@/components/sections/PumpkinDayBanner';
 import { ThanksgivingBanner } from '@/components/sections/ThanksgivingBanner';
+import { ChristmasGift } from '@/components/christmas/ChristmasGift';
 import { ChristmasBanner } from '@/components/christmas/ChristmasBanner';
 import { Story } from '@/components/sections/Story';
 import { WelcomeInterlude } from '@/components/sections/WelcomeInterlude';
@@ -20,6 +21,9 @@ import { isThanksgivingPreview, THANKSGIVING_ENDS_AT_CENTRAL } from '@/lib/thank
 import { CHRISTMAS_ENDS_AT_CENTRAL, getActiveChristmasConcept, getChristmasPreview } from '@/lib/christmas';
 
 const COFFEE_DAY_BANNER_ENDS_AT_CENTRAL = '2026-09-29T20:00:00-05:00';
+
+// Gift cards stay available year-round. The invitation ends after Christmas Day in Tomball.
+const CHRISTMAS_GIFT_ENDS_AT_CENTRAL = '2026-12-26T00:00:00-06:00';
 
 // Rebuild the static HTML hourly so expired timed banners drop out of the server HTML.
 export const revalidate = 3600;
@@ -74,6 +78,11 @@ export default function HomePage() {
         )
       )}
       <Hero />
+      {hasNotEnded(CHRISTMAS_GIFT_ENDS_AT_CENTRAL) && (
+        <TimedVisibility endsAt={CHRISTMAS_GIFT_ENDS_AT_CENTRAL}>
+          <ChristmasGift />
+        </TimedVisibility>
+      )}
       <Story />
       <WelcomeInterlude />
       <FeaturedMenu />
