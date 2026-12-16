@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { BRAND, CONTACT, FEATURES, SOCIAL, NAV_LINKS, TOAST } from '@/lib/constants';
 import { FooterPumpkins } from '@/components/sections/PumpkinTouches';
+import { HolidayHoursNote } from '@/components/holiday/HolidayHoursNote';
 
 function InstagramIcon() {
   return (
@@ -134,6 +135,7 @@ export function Footer() {
                   {CONTACT.address.street}<br />
                   {CONTACT.address.city}, {CONTACT.address.state} {CONTACT.address.zip}
                 </p>
+                <HolidayHoursNote variant="footer" className="mt-4" />
               </div>
             </div>
           </div>

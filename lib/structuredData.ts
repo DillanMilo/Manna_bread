@@ -1,4 +1,5 @@
 import { BRAND, CONTACT, SOCIAL } from '@/lib/constants';
+import { HOLIDAY_DAYS, HOLIDAY_HOURS_LIVE } from '@/lib/holidayHours';
 import { getSiteUrl } from '@/lib/siteUrl';
 import type { MenuCategory } from '@/lib/menuData';
 import { rentalFaqAnswerText, type RentalFaq } from '@/lib/rentalFaqs';
@@ -71,6 +72,17 @@ export function createSiteStructuredData(): StructuredData {
             closes: '00:00',
           },
         ],
+        ...(HOLIDAY_HOURS_LIVE
+          ? {
+              specialOpeningHoursSpecification: HOLIDAY_DAYS.map((day) => ({
+                '@type': 'OpeningHoursSpecification',
+                validFrom: day.date,
+                validThrough: day.date,
+                opens: day.opens,
+                closes: day.closes,
+              })),
+            }
+          : {}),
         founder: {
           '@type': 'Person',
           name: BRAND.founder,

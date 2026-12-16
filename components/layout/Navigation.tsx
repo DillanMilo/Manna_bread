@@ -36,7 +36,7 @@ export function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-[var(--holiday-bar-h,0px)] left-0 right-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ${
         scrolled
           ? 'bg-brand-forest/95 sm:backdrop-blur-md shadow-sm border-b border-white/10'
           : 'bg-brand-forest border-b border-white/10'

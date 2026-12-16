@@ -18,6 +18,7 @@ import { AvailabilitySection } from '@/components/sections/AvailabilitySection';
 // import { RentalFaqSection } from '@/components/sections/RentalFaqSection';
 import { FloatingInquiryButton } from '@/components/ui/FloatingInquiryButton';
 import { HeadingPumpkin } from '@/components/sections/PumpkinTouches';
+import { HolidayHoursNote } from '@/components/holiday/HolidayHoursNote';
 import { CONTACT } from '@/lib/constants';
 import { formatDisplayPrice } from '@/lib/pricing';
 
@@ -310,6 +311,7 @@ export default function RentalsPage() {
                     label="Hours"
                     value={`Monday - Saturday, ${CONTACT.hours.mondayThroughSaturday}`}
                   />
+                  <HolidayHoursNote variant="inline" />
                   <DetailItem label="Capacity" value="Up to 14 guests" />
                 </div>
               </FadeIn>

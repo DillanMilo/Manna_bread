@@ -5,6 +5,7 @@ import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/Motion";
 import { InquiryForm } from "@/components/ui/InquiryForm";
 import { MannaMap, MapInfoCard } from "@/components/ui/MannaMap";
 import { VineAccent } from "@/components/ui/ScrollVine";
+import { HolidayHoursNote } from "@/components/holiday/HolidayHoursNote";
 
 interface ContactProps {
   headingLevel?: 'h1' | 'h2';
@@ -56,6 +57,7 @@ export function Contact({ headingLevel = 'h2' }: ContactProps) {
                     <br />
                     Sunday: {CONTACT.hours.sunday}
                   </p>
+                  <HolidayHoursNote variant="contact" className="mt-3" />
                 </div>
               </StaggerItem>
 

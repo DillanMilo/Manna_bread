@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Playfair_Display, Lora, Libre_Franklin } from 'next/font/google';
 import { Navigation } from '@/components/layout/Navigation';
 import { Footer } from '@/components/layout/Footer';
+import { HolidayHoursBar } from '@/components/holiday/HolidayHoursBar';
 import { ChristmasTouches } from '@/components/christmas/ChristmasTouches';
 import { GoogleAnalytics } from '@/components/analytics/GoogleAnalytics';
 import { BRAND } from '@/lib/constants';
@@ -79,6 +80,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeStructuredData(siteStructuredData) }}
         />
+        <HolidayHoursBar />
         <Navigation />
         {children}
         <Footer />
