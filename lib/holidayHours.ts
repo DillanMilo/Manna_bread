@@ -90,6 +90,17 @@ export const HOLIDAY_STAGES: readonly HolidayStage[] = [
 export const HOLIDAY_HOURS_STARTS_AT = HOLIDAY_STAGES[0].startsAt;
 export const HOLIDAY_HOURS_ENDS_AT = HOLIDAY_STAGES[HOLIDAY_STAGES.length - 1].endsAt;
 
+// The footer list goes up early (Dillan, 16 Dec 2026) and comes down with everything else on 2 Jan.
+export const FOOTER_HOURS_STARTS_AT = '2026-12-16T00:00:00-06:00'; // Wed 16 Dec
+
+export function isFooterHoursVisible(now: number | Date, live = HOLIDAY_HOURS_LIVE): boolean {
+  if (!live) {
+    return false;
+  }
+  const timestamp = toTimestamp(now);
+  return timestamp >= Date.parse(FOOTER_HOURS_STARTS_AT) && timestamp < Date.parse(HOLIDAY_HOURS_ENDS_AT);
+}
+
 export interface HolidayDay {
   date: string;
   label: string;

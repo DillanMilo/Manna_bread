@@ -1,7 +1,7 @@
 'use client';
 
 import { HOLIDAY_DAYS } from '@/lib/holidayHours';
-import { useHolidayStage } from '@/components/holiday/useHolidayStage';
+import { useFooterHoursVisible, useHolidayStage } from '@/components/holiday/useHolidayStage';
 
 interface HolidayHoursNoteProps {
   // footer: small list on walnut. contact: list beside the Visit Us hours. inline: one row for rentals.
@@ -15,8 +15,11 @@ const closedDays = HOLIDAY_DAYS.filter((day) => day.hours === 'closed').map((day
 // Shows the four holiday days only while the holiday window is on (same clock as the bar).
 export function HolidayHoursNote({ variant, className = '' }: HolidayHoursNoteProps) {
   const stage = useHolidayStage();
+  const footerVisible = useFooterHoursVisible();
+  // The footer list starts early (16 Dec); contact and rentals still wait for the 21 Dec window.
+  const visible = variant === 'footer' ? footerVisible : Boolean(stage);
 
-  if (!stage) {
+  if (!visible) {
     return null;
   }
 
